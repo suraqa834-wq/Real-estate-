@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Rehman Real Estate & Builders — VVIP Deal & Commission Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0f14;
+    --surface: #141923;
+    --surface-2: #1c2433;
+    --border: #2b364d;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --gold: #e5b84b;
+    --gold-dark: #b98b24;
+    --emerald: #10b981;
+    --sky: #38bdf8;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+
+  /* Subscription Expired / Lock Screen */
+  .lock-screen {
+    position: fixed; inset: 0; background: rgba(7, 10, 15, 0.97);
+    z-index: 200; display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .lock-screen.active { display: flex; }
+  .lock-card {
+    background: linear-gradient(180deg, #161c28 0%, #11151f 100%);
+    border: 1px solid rgba(229, 184, 75, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    border-radius: 18px; max-width: 470px; width: 100%; padding: 26px 22px; text-align: center;
+  }
+  .lock-pill {
+    display: inline-block; background: rgba(244, 63, 94, 0.14); color: var(--rose);
+    border: 1px solid rgba(244, 63, 94, 0.35); border-radius: 999px;
+    padding: 4px 12px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px; margin-bottom: 12px;
+  }
+  .lock-card h2 { color: var(--text); font-size: 1.24rem; font-weight: 800; margin-bottom: 10px; line-height: 1.35; }
+  .lock-card p { color: var(--muted); font-size: 0.86rem; margin-bottom: 14px; line-height: 1.55; }
+  .upgrade-box {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px; margin-bottom: 16px;
+  }
+  .upgrade-box small { display: block; color: var(--muted); font-size: 0.72rem; margin-bottom: 4px; }
+  .upgrade-box strong { display: block; color: var(--gold); font-size: 1.05rem; font-weight: 800; letter-spacing: 0.3px; }
+
+  header {
+    background: linear-gradient(135deg, #0c0f14 0%, #161d2b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 40;
+  }
+  .brand h1 { font-size: 1.05rem; font-weight: 800; color: var(--gold); letter-spacing: 0.3px; }
+  .brand p { font-size: 0.72rem; color: var(--muted); }
+  .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sub-badge {
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; color: var(--gold);
+  }
+  .sub-badge.locked { border-color: var(--rose); color: var(--rose); }
+
+  .btn {
+    padding: 7px 12px; border: none; border-radius: 8px; font-weight: 700;
+    cursor: pointer; font-size: 0.78rem; transition: 0.15s;
+  }
+  .btn-gold { background: var(--gold); color: #110d03; }
+  .btn-gold:hover { background: var(--gold-dark); }
+  .btn-emerald { background: var(--emerald); color: #052218; }
+  .btn-sky { background: var(--sky); color: #051926; }
+  .btn-rose { background: var(--rose); color: #fff; }
+  .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--gold); }
+
+  .wrap { max-width: 1160px; margin: 14px auto; padding: 0 12px; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media(max-width: 720px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 11px 12px;
+  }
+  .kpi small { font-size: 0.69rem; color: var(--muted); display: block; text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi strong { font-size: 1.15rem; font-weight: 800; margin-top: 4px; display: block; }
+  .c-gold { color: var(--gold); }
+  .c-em { color: var(--emerald); }
+  .c-sky { color: var(--sky); }
+  .c-rose { color: var(--rose); }
+
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+  @media(max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 14px; }
+  .panel-hdr {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    font-size: 0.92rem; font-weight: 800; color: var(--gold);
+  }
+
+  .quick-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  @media(max-width: 520px) { .quick-pills { grid-template-columns: repeat(2, 1fr); } }
+  .pill-btn {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 7px 6px; font-size: 0.73rem; font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .pill-btn.active { border-color: var(--gold); background: #262216; color: var(--gold); }
+
+  .form-box {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-bottom: 10px;
+  }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  @media(max-width: 560px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
+
+  input, select {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 10px; border-radius: 8px; font-size: 0.82rem; width: 100%;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--gold); }
+
+  .calc-strip {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+  }
+  .calc-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  }
+  .calc-box small { font-size: 0.68rem; color: var(--muted); display: block; }
+  .calc-box strong { font-size: 0.98rem; font-weight: 800; margin-top: 2px; display: block; }
+
+  .filter-bar { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .f-btn {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    padding: 4px 9px; border-radius: 999px; font-size: 0.71rem; font-weight: 700; cursor: pointer;
+  }
+  .f-btn.active { background: var(--gold); color: #110d03; border-color: var(--gold); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  th { text-align: left; color: var(--muted); padding: 6px; border-bottom: 1px solid var(--border); font-size: 0.7rem; }
+  td { padding: 8px 6px; border-bottom: 1px solid rgba(43,54,77,0.55); vertical-align: top; }
+  .tag { padding: 2px 7px; border-radius: 999px; font-size: 0.67rem; font-weight: 700; display: inline-block; }
+  .t-closed { background: rgba(16,185,129,0.16); color: var(--emerald); }
+  .t-pending { background: rgba(244,63,94,0.16); color: var(--rose); }
+  .t-token { background: rgba(56,189,248,0.16); color: var(--sky); }
+
+  /* Admin Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(4,7,12,0.86);
+    display: none; align-items: center; justify-content: center; padding: 12px; z-index: 250;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--gold); border-radius: 14px;
+    width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; padding: 16px;
+  }
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
+  .tab { background: var(--surface-2); color: var(--muted); border: none; padding: 6px 11px; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+  .tab.active { background: var(--gold); color: #110d03; }
+  .pane { display: none; }
+  .pane.active { display: block; }
+  .ctrl-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Subscription Lock Screen -->
+<div class="lock-screen" id="lockOverlay">
+  <div class="lock-card">
+    <span class="lock-pill">ACCESS LOCKED</span>
+    <h2>آپ کی سبسکرپشن ختم ہو گئی ہے</h2>
+    <p>اس ڈیسک کا 24 گھنٹے کا ٹائمر یا سبسکرپشن پیریڈ مکمل ہو چکا ہے یا لاک فعال کر دیا گیا ہے۔</p>
+    <div class="upgrade-box">
+      <small>سبسکرپشن تجدید / اپ گریڈ کے لیے رابطہ کریں</small>
+      <strong>03231224080 پر میسج کریں فار اپ گریڈ</strong>
+    </div>
+    <button class="btn btn-gold" onclick="openAdmin()">Admin Panel Se Unlock Karein</button>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <h1>AL-REHMAN REAL ESTATE & BUILDERS</h1>
+    <p>VVIP Deal, Bayana & Commission Desk</p>
+  </div>
+  <div class="hdr-right">
+    <span class="sub-badge" id="subStatusPill">24h Timer: 24:00:00 • Active</span>
+    <button class="btn btn-ghost" onclick="openAdmin()">Admin Panel</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi"><small>Total Deal Volume</small><strong class="c-gold" id="kDeals">Rs. 0</strong></div>
+    <div class="kpi"><small>Bayana / Received</small><strong class="c-em" id="kBayana">Rs. 0</strong></div>
+    <div class="kpi"><small>Commission Earned</small><strong class="c-sky" id="kComm">Rs. 0</strong></div>
+    <div class="kpi"><small>Pending Balance</small><strong class="c-rose" id="kPend">Rs. 0</strong></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-hdr">
+        <span>Nayi Deal / Bayana Entry</span>
+        <button class="btn btn-ghost" style="padding:4px 8px; font-size:0.7rem;" onclick="clearInputs()">Clear</button>
+      </div>
+
+      <div class="quick-pills">
+        <button class="pill-btn active" onclick="selectCategory('Plot / File', this)">Plot / File</button>
+        <button class="pill-btn" onclick="selectCategory('House / Flat', this)">House / Flat</button>
+        <button class="pill-btn" onclick="selectCategory('Rent / Shop', this)">Rent / Shop</button>
+        <button class="pill-btn" onclick="selectCategory('Commission Only', this)">Commission Only</button>
+      </div>
+
+      <div class="form-box">
+        <div class="row-2">
+          <input type="text" id="propRef" placeholder="Plot / House / File Ref (e.g. DHA-45)">
+          <input type="text" id="partyInfo" placeholder="Buyer / Seller / Client Naam">
+        </div>
+        <div class="row-3">
+          <input type="number" id="dealAmt" placeholder="Deal / Rent Raqam Rs." min="0" oninput="previewCalc()">
+          <input type="number" id="bayanaAmt" placeholder="Bayana / Received Rs." min="0" oninput="previewCalc()">
+          <input type="number" id="commPct" placeholder="Commission %" value="2" min="0" step="0.1" oninput="previewCalc()">
+        </div>
+        <div class="row-2" style="margin-bottom:0;">
+          <select id="dealStatus">
+            <option value="Token / Bayana">Token / Bayana</option>
+            <option value="Pending Commission">Pending Commission</option>
+            <option value="Closed">Closed</option>
+          </select>
+          <select id="payMode">
+            <option value="Cash">Cash</option>
+            <option value="Online / Bank">Online / Bank</option>
+            <option value="Cheque">Cheque</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-strip">
+        <div class="calc-box">
+          <small>Calculated Commission</small>
+          <strong class="c-sky" id="prevComm">Rs. 0</strong>
+        </div>
+        <div class="calc-box">
+          <small>Baqaya Deal Balance</small>
+          <strong class="c-rose" id="prevBal">Rs. 0</strong>
+        </div>
+      </div>
+
+      <button class="btn btn-emerald" style="width:100%; padding:10px; font-size:0.88rem;" onclick="saveDeal()">Deal Save Karein</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-hdr"><span>Deals & Commission Ledger</span></div>
+
+      <div class="filter-bar">
+        <button class="f-btn active" onclick="setFilter('ALL', this)">Sab Deals</button>
+        <button class="f-btn" onclick="setFilter('Token / Bayana', this)">Bayana</button>
+        <button class="f-btn" onclick="setFilter('Pending Commission', this)">Pending</button>
+        <button class="f-btn" onclick="setFilter('Closed', this)">Closed</button>
+      </div>
+
+      <div style="max-height:385px; overflow-y:auto;">
+        <table>
+          <thead>
+            <tr><th>Property / Client</th><th>Stage</th><th>Bayana / Comm</th><th></th></tr>
+          </thead>
+          <tbody id="dealsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Panel Modal -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <strong style="color:var(--gold); font-size:0.95rem;">Admin Control Panel</strong>
+      <button class="btn btn-ghost" onclick="closeAdmin()">Band ✕</button>
+    </div>
+
+    <div id="adminLogin">
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Admin access ke liye password darj karein:</p>
+      <div style="display:flex; gap:8px;">
+        <input type="password" id="adminPass" placeholder="Admin password" onkeydown="if(event.key==='Enter') unlockAdmin()">
+        <button class="btn btn-gold" onclick="unlockAdmin()">Unlock</button>
+      </div>
+      <p id="adminErr" style="color:var(--rose); font-size:0.75rem; margin-top:6px; display:none;">Ghalat password!</p>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+      <div class="tabs">
+        <button class="tab active" onclick="switchAdminTab('tabSubLock', this)">24h Timer, Lock & Subscription</button>
+        <button class="tab" onclick="switchAdminTab('tabRecords', this)">Records & Recovery</button>
+        <button class="tab" onclick="switchAdminTab('tabSecurity', this)">Password & Backup</button>
+      </div>
+
+      <!-- Tab 1: 24h Timer, Lock / Unlock & Subscription Controls -->
+      <div id="tabSubLock" class="pane active">
+        <div class="ctrl-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <div>
+              <strong style="font-size:0.88rem; color:var(--gold);">24-Hour Timer, Lock & Unlock</strong>
+              <p style="font-size:0.74rem; color:var(--muted);" id="adminTimerInfo">Remaining: --:--:--</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-emerald" onclick="startOrReset24h()">24h Timer Start / Renew</button>
+              <button class="btn btn-rose" onclick="lockNow()">Lock Now</button>
+              <button class="btn btn-sky" onclick="unlockNow()">Unlock Now</button>
+            </div>
+          </div>
+          <p style="font-size:0.74rem; color:var(--muted);">
+            <strong>Lock Now</strong> دبانے یا ٹائمر ختم ہونے پر اسکرین لاک ہو جاتی ہے اور پیغام آتا ہے: <em>"آپ کی سبسکرپشن ختم ہو گئی ہے • 03231224080 پر میسج کریں فار اپ گریڈ"</em>۔ <strong>Unlock Now</strong> یا <strong>24h Timer Start / Renew</strong> سے دوبارہ بحال ہو جاتی ہے۔
+          </p>
+        </div>
+
+        <div class="ctrl-card">
+          <strong style="font-size:0.86rem; color:var(--gold); display:block; margin-bottom:8px;">Subscription Duration & Status</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-gold" onclick="extendSubscriptionDays(30)">+1 Month (+30 Days)</button>
+            <button class="btn btn-gold" onclick="extendSubscriptionDays(60)">+2 Months (+60 Days)</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-emerald" onclick="setSubActive(true)">Subscription ON (Active)</button>
+            <button class="btn btn-rose" onclick="setSubActive(false)">Subscription OFF (Lock)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Deals & Pending Recovery -->
+      <div id="tabRecords" class="pane">
+        <table>
+          <thead><tr><th>Ref / Client</th><th>Stage</th><th>Comm</th><th>Action</th></tr></thead>
+          <tbody id="adminDealsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Tab 3: Password & Backup -->
+      <div id="tabSecurity" class="pane">
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <input type="text" id="newAdminPass" placeholder="Naya admin password">
+          <button class="btn btn-sky" onclick="updateAdminPass()">Save Pass</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-emerald" onclick="downloadJson()">Backup (.JSON)</button>
+          <button class="btn btn-rose" onclick="wipeDeals()">Saare Records Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  <script>
+  const DEFAULT_PASS = "12345678910";
+  const DURATION_24H_MS = 24 * 60 * 60 * 1000;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+
+  let curCategory = "Plot / File";
+  let curFilter = "ALL";
+
+  let desk = JSON.parse(localStorage.getItem("al_rehman_vvip_desk_v4")) || {
+    pass: DEFAULT_PASS,
+    subActive: true,
+    manualLock: false,
+    expiresAt: Date.now() + DURATION_24H_MS,
+    deals: []
+  };
+
+  function saveDesk() {
+    localStorage.setItem("al_rehman_vvip_desk_v4", JSON.stringify(desk));
+    renderAll();
+  }
+
+  function isLockedNow() {
+    if (!desk.subActive || desk.manualLock) return true;
+    if (desk.expiresAt && Date.now() >= desk.expiresAt) return true;
+    return false;
+  }
+
+  function formatRemaining(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const days = Math.floor(totalSec / 86400);
+    const h = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+    const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+    const s = String(totalSec % 60).padStart(2, "0");
+    return days > 0 ? `${days}d ${h}:${m}:${s}` : `${h}:${m}:${s}`;
+  }
+
+  function updateSubscriptionClock() {
+    const locked = isLockedNow();
+    const lockOverlay = document.getElementById("lockOverlay");
+    const pill = document.getElementById("subStatusPill");
+    const info = document.getElementById("adminTimerInfo");
+
+    if (locked) {
+      lockOverlay.classList.add("active");
+      pill.textContent = "Locked • Subscription Off";
+      pill.classList.add("locked");
+      if (info) info.textContent = "Status: LOCKED • 03231224080 پر میسج کریں فار اپ گریڈ";
+    } else {
+      lockOverlay.classList.remove("active");
+      pill.classList.remove("locked");
+      const remMs = Math.max(0, (desk.expiresAt || (Date.now() + DURATION_24H_MS)) - Date.now());
+      const formatted = formatRemaining(remMs);
+      pill.textContent = `Timer: ${formatted} • Active`;
+      if (info) info.textContent = `Remaining: ${formatted} • Subscription Active`;
+    }
+  }
+  setInterval(updateSubscriptionClock, 1000);
+  updateSubscriptionClock();
+
+  function selectCategory(cat, btn) {
+    curCategory = cat;
+    document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    previewCalc();
+  }
+
+  function previewCalc() {
+    const deal = parseFloat(document.getElementById("dealAmt").value) || 0;
+    const bayana = parseFloat(document.getElementById("bayanaAmt").value) || 0;
+    const pct = parseFloat(document.getElementById("commPct").value) || 0;
+
+    const comm = curCategory === "Commission Only"
+      ? (bayana > 0 ? bayana : Math.round((deal * pct) / 100))
+      : Math.round((deal * pct) / 100);
+    const bal = Math.max(0, deal - bayana);
+
+    document.getElementById("prevComm").textContent = "Rs. " + comm.toLocaleString();
+    document.getElementById("prevBal").textContent = "Rs. " + bal.toLocaleString();
+  }
+
+  function clearInputs() {
+    ["propRef", "partyInfo", "dealAmt", "bayanaAmt"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("commPct").value = "2";
+    previewCalc();
+  }
+
+  function saveDeal() {
+    if (isLockedNow()) return alert("آپ کی سبسکرپشن ختم ہو گئی ہے، 03231224080 پر میسج کریں فار اپ گریڈ۔");
+    const prop = document.getElementById("propRef").value.trim() || "Property Ref";
+    const party = document.getElementById("partyInfo").value.trim() || "Client";
+    const deal = parseFloat(document.getElementById("dealAmt").value) || 0;
+    const bayana = parseFloat(document.getElementById("bayanaAmt").value) || 0;
+    const pct = parseFloat(document.getElementById("commPct").value) || 0;
+    const status = document.getElementById("dealStatus").value;
+    const mode = document.getElementById("payMode").value;
+
+    if (deal <= 0 && bayana <= 0) return alert("Deal ya Bayana raqam darj karein.");
+
+    const comm = curCategory === "Commission Only"
+      ? (bayana > 0 ? bayana : Math.round((deal * pct) / 100))
+      : Math.round((deal * pct) / 100);
+
+    desk.deals.unshift({
+      id: Date.now(),
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      category: curCategory,
+      prop, party, deal, bayana, comm, status, mode
+    });
+
+    clearInputs();
+    saveDesk();
+  }
+
+  function setFilter(f, btn) {
+    curFilter = f;
+    document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderDealsList();
+  }
+
+  function renderDealsList() {
+    const tbody = document.getElementById("dealsBody");
+    const filtered = curFilter === "ALL"
+      ? desk.deals
+      : desk.deals.filter(d => d.status === curFilter);
+
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Koi deal record maujood nahi</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(d => {
+      const cls = d.status === "Closed" ? "t-closed" : (d.status === "Pending Commission" ? "t-pending" : "t-token");
+      return `
+        <tr>
+          <td>
+            <strong>${d.prop}</strong> <span style="color:var(--muted); font-size:0.7rem;">(${d.category})</span><br>
+            <span style="font-size:0.71rem; color:var(--muted);">${d.party} • ${d.mode} • ${d.time}</span>
+          </td>
+          <td><span class="tag ${cls}">${d.status}</span></td>
+          <td>
+            <strong>B: Rs.${d.bayana.toLocaleString()}</strong><br>
+            <span style="font-size:0.71rem; color:var(--sky);">C: Rs.${d.comm.toLocaleString()}</span>
+          </td>
+          <td><button class="btn btn-ghost" style="padding:2px 6px; font-size:0.68rem; color:var(--rose);" onclick="deleteDeal(${d.id})">✕</button></td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function renderAll() {
+    let totalVol = 0, totalBayana = 0, totalComm = 0, totalPend = 0;
+    desk.deals.forEach(d => {
+      totalVol += d.deal;
+      totalBayana += d.bayana;
+      totalComm += d.comm;
+      if (d.status !== "Closed") {
+        totalPend += Math.max(0, d.deal - d.bayana);
+      }
+    });
+
+    document.getElementById("kDeals").textContent = "Rs. " + totalVol.toLocaleString();
+    document.getElementById("kBayana").textContent = "Rs. " + totalBayana.toLocaleString();
+    document.getElementById("kComm").textContent = "Rs. " + totalComm.toLocaleString();
+    document.getElementById("kPend").textContent = "Rs. " + totalPend.toLocaleString();
+
+    renderDealsList();
+
+    const adminBody = document.getElementById("adminDealsBody");
+    adminBody.innerHTML = desk.deals.length ? desk.deals.map(d => `
+      <tr>
+        <td>${d.prop} (${d.party})</td>
+        <td>${d.status}</td>
+        <td>Rs.${d.comm.toLocaleString()}</td>
+        <td>
+          ${d.status !== "Closed"
+            ? `<button class="btn btn-emerald" style="padding:3px 8px; font-size:0.7rem;" onclick="markClosed(${d.id})">Close</button>`
+            : `<span class="tag t-closed">Closed</span>`}
+        </td>
+      </tr>
+    `).join("") : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Koi record nahi</td></tr>`;
+
+    updateSubscriptionClock();
+  }
+
+  function markClosed(id) {
+    const item = desk.deals.find(x => x.id === id);
+    if (item) { item.status = "Closed"; saveDesk(); }
+  }
+
+  function deleteDeal(id) {
+    desk.deals = desk.deals.filter(x => x.id !== id);
+    saveDesk();
+  }
+
+  /* Admin Panel & Subscription Lock Controls */
+  function openAdmin() {
+    document.getElementById("adminModal").classList.add("open");
+    document.getElementById("adminLogin").style.display = "block";
+    document.getElementById("adminPanel").style.display = "none";
+    document.getElementById("adminPass").value = "";
+    document.getElementById("adminErr").style.display = "none";
+  }
+
+  function closeAdmin() {
+    document.getElementById("adminModal").classList.remove("open");
+  }
+
+  function unlockAdmin() {
+    const val = document.getElementById("adminPass").value.trim();
+    if (val === (desk.pass || DEFAULT_PASS) || val === "12345678910") {
+      document.getElementById("adminLogin").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+    } else {
+      document.getElementById("adminErr").style.display = "block";
+    }
+  }
+
+  function switchAdminTab(id, btn) {
+    document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  function startOrReset24h() {
+    desk.subActive = true;
+    desk.manualLock = false;
+    desk.expiresAt = Date.now() + DURATION_24H_MS;
+    saveDesk();
+    alert("24-hour timer shuru/renew ho gaya aur subscription active hai.");
+  }
+
+  function extendSubscriptionDays(days) {
+    const base = Math.max(Date.now(), desk.expiresAt || Date.now());
+    desk.subActive = true;
+    desk.manualLock = false;
+    desk.expiresAt = base + (days * DAY_MS);
+    saveDesk();
+    alert(`Subscription mein ${days} din add kar diye gaye hain.`);
+  }
+
+  function lockNow() {
+    desk.manualLock = true;
+    saveDesk();
+  }
+
+  function unlockNow() {
+    desk.manualLock = false;
+    desk.subActive = true;
+    if (!desk.expiresAt || Date.now() >= desk.expiresAt) {
+      desk.expiresAt = Date.now() + DURATION_24H_MS;
+    }
+    saveDesk();
+  }
+
+  function setSubActive(active) {
+    desk.subActive = active;
+    if (active) {
+      desk.manualLock = false;
+      if (!desk.expiresAt || Date.now() >= desk.expiresAt) {
+        desk.expiresAt = Date.now() + DURATION_24H_MS;
+      }
+    }
+    saveDesk();
+  }
+
+  function updateAdminPass() {
+    const np = document.getElementById("newAdminPass").value.trim();
+    if (!np) return;
+    desk.pass = np;
+    document.getElementById("newAdminPass").value = "";
+    saveDesk();
+    alert("Admin password update ho gaya.");
+  }
+
+  function downloadJson() {
+    const blob = new Blob([JSON.stringify(desk, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Al_Rehman_Real_Estate_Backup.json";
+    a.click();
+  }
+
+  function wipeDeals() {
+    if (!confirm("Saare deal records reset karein?")) return;
+    desk.deals = [];
+    saveDesk();
+  }
+
+  previewCalc();
+  renderAll();
+</script>
+</body>
+</html>
+
+          
